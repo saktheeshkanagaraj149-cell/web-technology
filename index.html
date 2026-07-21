@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Styling Demonstration - Inline, Internal &amp; External CSS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Internal CSS: used for a few demo-specific styles -->
+  <style>
+    /* ----- Internal CSS Section: demo accent card borders ----- */
+    .type-card:nth-child(1) { border-top: 3px solid #F59E0B; }
+    .type-card:nth-child(2) { border-top: 3px solid #6C63FF; }
+    .type-card:nth-child(3) { border-top: 3px solid #14B8A6; }
+
+    .code-block .line-num {
+      color: #585B70;
+      user-select: none;
+      display: inline-block;
+      width: 28px;
+      text-align: right;
+      margin-right: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== Navbar ====== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#hero" class="nav-logo"><i class="fa-brands fa-css3-alt"></i> CSS Demo</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#hero">Home</a>
+        <a href="#about">About CSS</a>
+        <a href="#types">CSS Types</a>
+        <a href="#interactive">Interactive Demo</a>
+        <a href="#cursor">Cursor Styles</a>
+        <a href="#advantages">Advantages</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== Hero Section ====== -->
+  <section class="hero" id="hero">
+    <div class="hero-shapes">
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+    </div>
+    <div class="hero-content">
+      <!-- Inline CSS: applied directly to this heading -->
+      <h1 style="font-size: 3.2rem; background: linear-gradient(135deg, #FFFFFF 30%, #14B8A6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+        CSS Styling Demonstration
+      </h1>
+      <p>Learn how Inline, Internal and External CSS work together to create beautiful webpages.</p>
+      <a href="#about" class="btn btn-primary" id="exploreBtn">
+        <i class="fa-solid fa-arrow-down"></i> Explore CSS
+      </a>
+    </div>
+  </section>
+
+  <!-- ====== Section 1: About CSS ====== -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title reveal">About CSS</h2>
+      <p class="section-subtitle reveal">Understanding the backbone of modern web design</p>
+      <div class="about-card reveal">
+        <div class="about-text">
+          <h3><i class="fa-solid fa-palette"></i> What is CSS?</h3>
+          <p>CSS (Cascading Style Sheets) is a stylesheet language used to describe the presentation of a document written in HTML. CSS describes how elements should be rendered on screen, on paper, in speech, or on other media.</p>
+          <p>It allows you to apply styles to web pages, controlling layout, colors, fonts, spacing, animations, and more. CSS separates content from design, enabling multiple pages to share the same visual formatting.</p>
+          <p>With CSS3, developers gained access to powerful features like transitions, animations, flexbox, grid layouts, custom properties (variables), and responsive design with media queries.</p>
+        </div>
+        <div class="about-illustration">
+          <div class="code-block">
+            <div><span class="line-num">1</span><span class="tag">&lt;style&gt;</span></div>
+            <div><span class="line-num">2</span>&nbsp;&nbsp;<span class="prop">body</span> {</div>
+            <div><span class="line-num">3</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">font-family</span>: <span class="val">'Poppins'</span>;</div>
+            <div><span class="line-num">4</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">background</span>: <span class="val">#F8FAFC</span>;</div>
+            <div><span class="line-num">5</span>&nbsp;&nbsp;}</div>
+            <div><span class="line-num">6</span>&nbsp;&nbsp;<span class="prop">.card</span> {</div>
+            <div><span class="line-num">7</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">border-radius</span>: <span class="val">16px</span>;</div>
+            <div><span class="line-num">8</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">box-shadow</span>: <span class="val">0 10px 40px rgba(0,0,0,0.1)</span>;</div>
+            <div><span class="line-num">9</span>&nbsp;&nbsp;}</div>
+            <div><span class="line-num">10</span><span class="tag">&lt;/style&gt;</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Section 2: CSS Types ====== -->
+  <section class="section" id="types" style="background: linear-gradient(180deg, transparent, rgba(108,99,255,0.03), transparent);">
+    <div class="container">
+      <h2 class="section-title reveal">Three Types of CSS</h2>
+      <p class="section-subtitle reveal">Understanding the different ways to apply styles</p>
+      <div class="types-grid">
+
+        <!-- Inline CSS Card -->
+        <div class="type-card reveal">
+          <div class="icon-circle"><i class="fa-solid fa-code"></i></div>
+          <h3>Inline CSS</h3>
+          <p>Inline CSS applies styles directly inside HTML tags using the <code>style</code> attribute. It is useful for quick, one-off styling demonstrations.</p>
+          <div class="code-snippet">
+            <code>&lt;p style="color: #6C63FF; font-size: 18px;"&gt;<br>
+            &nbsp;&nbsp;Hello World<br>
+            &lt;/p&gt;</code>
+          </div>
+        </div>
+
+        <!-- Internal CSS Card -->
+        <div class="type-card reveal">
+          <div class="icon-circle"><i class="fa-solid fa-file-code"></i></div>
+          <h3>Internal CSS</h3>
+          <p>Internal CSS is written inside the <code>&lt;style&gt;</code> tag within the <code>&lt;head&gt;</code> section of an HTML document.</p>
+          <div class="code-snippet">
+            <code>&lt;head&gt;<br>
+            &nbsp;&nbsp;&lt;style&gt;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;h1 { color: purple; }<br>
+            &nbsp;&nbsp;&lt;/style&gt;<br>
+            &lt;/head&gt;</code>
+          </div>
+        </div>
+
+        <!-- External CSS Card -->
+        <div class="type-card reveal">
+          <div class="icon-circle"><i class="fa-solid fa-file-import"></i></div>
+          <h3>External CSS</h3>
+          <p>External CSS uses a separate <code>style.css</code> file linked via <code>&lt;link&gt;</code> tag. This is recommended for larger websites.</p>
+          <div class="code-snippet">
+            <code>&lt;head&gt;<br>
+            &nbsp;&nbsp;&lt;link rel="stylesheet"<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;href="style.css"&gt;<br>
+            &lt;/head&gt;</code>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Section 3: Interactive Paragraph Demo ====== -->
+  <section class="section" id="interactive">
+    <div class="container">
+      <h2 class="section-title reveal">Interactive Paragraph Styling</h2>
+      <p class="section-subtitle reveal">See how different CSS properties transform text appearance</p>
+      <div class="paragraph-demo">
+
+        <div class="demo-box reveal">
+          <span class="label">Normal Paragraph</span>
+          <p class="p-normal">This is a normal paragraph using Poppins font with default alignment and standard dark gray color. CSS gives you complete control over typography.</p>
+        </div>
+
+        <div class="demo-box reveal">
+          <span class="label">Left Aligned</span>
+          <p class="p-left">This paragraph is left-aligned using Georgia serif font. The purple color and increased letter-spacing create an elegant, classic reading experience for users.</p>
+        </div>
+
+        <div class="demo-box reveal">
+          <span class="label">Center Aligned</span>
+          <p class="p-center">This paragraph is center-aligned with Arial font in a teal color. Centered text works great for headings, quotes, and call-to-action sections.</p>
+        </div>
+
+        <div class="demo-box reveal">
+          <span class="label">Right Aligned</span>
+          <p class="p-right">This paragraph is right-aligned using Courier New monospace font. The pink color and wider line height create a unique visual style that stands out.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Section 4: Background Repeat Demo ====== -->
+  <section class="section" style="background: linear-gradient(180deg, transparent, rgba(20,184,166,0.03), transparent);">
+    <div class="container">
+      <h2 class="section-title reveal">Background Repeat Demo</h2>
+      <p class="section-subtitle reveal">Understanding how background images tile across elements</p>
+      <div class="bg-repeat-grid">
+
+        <div class="bg-card reveal">
+          <div class="bg-preview repeat-bg"></div>
+          <div class="bg-card-info">
+            <h4><i class="fa-solid fa-border-all"></i> Repeating Pattern</h4>
+            <p>Uses <code>background-repeat: repeat</code> to tile a pattern across the entire element.</p>
+            <code>background-repeat: repeat;</code>
+          </div>
+        </div>
+
+        <div class="bg-card reveal">
+          <div class="bg-preview no-repeat-bg"></div>
+          <div class="bg-card-info">
+            <h4><i class="fa-solid fa-expand"></i> No Repeat</h4>
+            <p>Uses <code>background-repeat: no-repeat</code> to show the image only once.</p>
+            <code>background-repeat: no-repeat;</code>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Section 5: Hyperlink Styles ====== -->
+  <section class="section" id="links">
+    <div class="container">
+      <h2 class="section-title reveal">Hyperlink Styles</h2>
+      <p class="section-subtitle reveal">Explore the four states of CSS pseudo-class link styling</p>
+      <div class="link-showcase">
+
+        <div class="link-card reveal">
+          <h4><i class="fa-solid fa-link"></i> a:link</h4>
+          <p>The default state of a link that has not been visited yet.</p>
+          <a href="#" class="demo-link" onclick="return false;">Unvisited Link</a>
+        </div>
+
+        <div class="link-card reveal">
+          <h4><i class="fa-solid fa-hand-pointer"></i> a:hover</h4>
+          <p>Triggered when the user hovers their mouse over the link.</p>
+          <a href="#" class="demo-link" onclick="return false;">Hover Over Me</a>
+        </div>
+
+        <div class="link-card reveal">
+          <h4><i class="fa-solid fa-eye"></i> a:visited</h4>
+          <p>Applied after a user has already visited the linked page.</p>
+          <a href="#about" class="demo-link">Visited Link</a>
+        </div>
+
+        <div class="link-card reveal">
+          <h4><i class="fa-solid fa-mouse-pointer"></i> a:active</h4>
+          <p>Shown the moment the user clicks on the link.</p>
+          <a href="#" class="demo-link" onclick="return false;">Click & Hold</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Section 6: Cursor Demonstration ====== -->
+  <section class="section" id="cursor" style="background: linear-gradient(180deg, transparent, rgba(108,99,255,0.03), transparent);">
+    <div class="container">
+      <h2 class="section-title reveal">Cursor Demonstration</h2>
+      <p class="section-subtitle reveal">Hover over each card to see different cursor styles in action</p>
+      <div class="cursor-grid">
+
+        <div class="cursor-card reveal">
+          <div class="cursor-icon"><i class="fa-solid fa-crosshairs"></i></div>
+          <h4>Crosshair</h4>
+          <code>cursor: crosshair;</code>
+        </div>
+
+        <div class="cursor-card reveal">
+          <div class="cursor-icon"><i class="fa-solid fa-hand-pointer"></i></div>
+          <h4>Pointer</h4>
+          <code>cursor: pointer;</code>
+        </div>
+
+        <div class="cursor-card reveal">
+          <div class="cursor-icon"><i class="fa-solid fa-arrows-up-down-left-right"></i></div>
+          <h4>Move</h4>
+          <code>cursor: move;</code>
+        </div>
+
+        <div class="cursor-card reveal">
+          <div class="cursor-icon"><i class="fa-solid fa-font"></i></div>
+          <h4>Text</h4>
+          <code>cursor: text;</code>
+        </div>
+
+        <div class="cursor-card reveal">
+          <div class="cursor-icon"><i class="fa-solid fa-clock"></i></div>
+          <h4>Wait</h4>
+          <code>cursor: wait;</code>
+        </div>
+
+        <div class="cursor-card reveal">
+          <div class="cursor-icon"><i class="fa-solid fa-circle-question"></i></div>
+          <h4>Help</h4>
+          <code>cursor: help;</code>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Section 7: Advantages of CSS ====== -->
+  <section class="section" id="advantages">
+    <div class="container">
+      <h2 class="section-title reveal">Advantages of CSS</h2>
+      <p class="section-subtitle reveal">Why CSS is essential for modern web development</p>
+      <div class="advantages-grid">
+
+        <div class="adv-card reveal">
+          <div class="adv-icon"><i class="fa-solid fa-wrench"></i></div>
+          <h4>Easy Maintenance</h4>
+          <p>Change styles in one file and every page updates automatically.</p>
+        </div>
+
+        <div class="adv-card reveal">
+          <div class="adv-icon"><i class="fa-solid fa-paint-brush"></i></div>
+          <h4>Better Design</h4>
+          <p>Create visually stunning layouts with fonts, colors, and effects.</p>
+        </div>
+
+        <div class="adv-card reveal">
+          <div class="adv-icon"><i class="fa-solid fa-rotate"></i></div>
+          <h4>Reusable Code</h4>
+          <p>Write once, use everywhere. Reuse styles across multiple pages.</p>
+        </div>
+
+        <div class="adv-card reveal">
+          <div class="adv-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+          <h4>Responsive Layout</h4>
+          <p>Designs adapt beautifully to any screen size with media queries.</p>
+        </div>
+
+        <div class="adv-card reveal">
+          <div class="adv-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h4>Faster Development</h4>
+          <p>Rapidly prototype and iterate with powerful CSS tools.</p>
+        </div>
+
+        <div class="adv-card reveal">
+          <div class="adv-icon"><i class="fa-solid fa-code"></i></div>
+          <h4>Cleaner HTML</h4>
+          <p>Separate presentation from structure for readable markup.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Section 8: Mini Interactive Demo ====== -->
+  <section class="section" style="background: linear-gradient(180deg, transparent, rgba(108,99,255,0.03), transparent);">
+    <div class="container">
+      <h2 class="section-title reveal">Color Theme Switcher</h2>
+      <p class="section-subtitle reveal">Click a button to dynamically update CSS variables</p>
+      <div class="theme-demo-box reveal">
+        <div class="theme-buttons">
+          <button class="theme-btn" data-theme="purple" onclick="setTheme('purple')">
+            <i class="fa-solid fa-palette"></i> Purple Theme
+          </button>
+          <button class="theme-btn" data-theme="green" onclick="setTheme('green')">
+            <i class="fa-solid fa-leaf"></i> Green Theme
+          </button>
+          <button class="theme-btn" data-theme="orange" onclick="setTheme('orange')">
+            <i class="fa-solid fa-sun"></i> Orange Theme
+          </button>
+          <button class="theme-btn" data-theme="dark" onclick="setTheme('dark')">
+            <i class="fa-solid fa-moon"></i> Dark Theme
+          </button>
+        </div>
+        <div class="theme-preview" id="themePreview">
+          <h3 id="themeTitle"><i class="fa-solid fa-star"></i> Preview Section</h3>
+          <p id="themeText">This section dynamically changes its appearance when you click a theme button above. CSS variables make this seamless.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Section 9: Learning Tips ====== -->
+  <section class="section" id="tips">
+    <div class="container">
+      <h2 class="section-title reveal">Learning Tips</h2>
+      <p class="section-subtitle reveal">Best practices to level up your CSS skills</p>
+      <div class="tips-grid">
+
+        <div class="tip-card reveal">
+          <div class="tip-number">1</div>
+          <div>
+            <h4>Use External CSS for Large Projects</h4>
+            <p>Keep your HTML clean by linking external stylesheets for scalability.</p>
+          </div>
+        </div>
+
+        <div class="tip-card reveal">
+          <div class="tip-number">2</div>
+          <div>
+            <h4>Keep CSS Organized</h4>
+            <p>Group related styles together and use comments to label sections.</p>
+          </div>
+        </div>
+
+        <div class="tip-card reveal">
+          <div class="tip-number">3</div>
+          <div>
+            <h4>Use Meaningful Class Names</h4>
+            <p>Choose descriptive names like <code>.nav-link</code> instead of <code>.blue-text</code>.</p>
+          </div>
+        </div>
+
+        <div class="tip-card reveal">
+          <div class="tip-number">4</div>
+          <div>
+            <h4>Avoid Inline Styles</h4>
+            <p>Except for demonstrations, inline styles reduce reusability and increase maintenance overhead.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3><i class="fa-brands fa-css3-alt"></i> CSS Styling Demonstration</h3>
+          <p>A Web Technology laboratory experiment demonstrating Inline, Internal, and External CSS methods in an interactive, modern format.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="#about">About CSS</a>
+          <a href="#types">CSS Types</a>
+          <a href="#interactive">Interactive Demo</a>
+          <a href="#cursor">Cursor Styles</a>
+          <a href="#advantages">Advantages</a>
+        </div>
+        <div class="footer-social">
+          <h4>Connect</h4>
+          <p style="opacity:0.7; font-size:0.9rem; margin-bottom:16px;">Web Technology Laboratory</p>
+          <div class="social-icons">
+            <a href="https://github.com" class="social-icon" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+            <a href="https://linkedin.com" class="social-icon" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="mailto:student@example.com" class="social-icon"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Developed for CSS Experiment &mdash; Web Technology Laboratory &mdash; &copy; 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
